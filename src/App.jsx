@@ -94,7 +94,7 @@ export default function App() {
           </div>
 
           <div className="total-card"><div><span>ΤΕΛΙΚΗ ΤΙΜΗ</span><small>Συμπεριλαμβανομένου ΦΠΑ</small></div><strong><Amount value={results.finalPrice} /></strong></div>
-          <p className="privacy-note"><span aria-hidden="true">✓</span> Οι υπολογισμοί γίνονται άμεσα. Δεν αποθ��κεύονται στοιχεία.</p>
+          <p className="privacy-note"><span aria-hidden="true">✓</span> Οι υπολογισμοί γίνονται άμεσα. Δεν αποθηκεύονται στοιχεία.</p>
         </aside>
       </section>
 
