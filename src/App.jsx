@@ -11,7 +11,7 @@ function Amount({ value }) {
 
 export default function App() {
   const [purchasePrice, setPurchasePrice] = useState('');
-  const [profitRate, setProfitRate] = useState('20');
+  const [profitRate, setProfitRate] = useState('40');
   const [vatRate, setVatRate] = useState('24');
   const [keyboardHeight, setKeyboardHeight] = useState(null);
 
@@ -66,7 +66,7 @@ export default function App() {
 
   function reset() {
     setPurchasePrice('');
-    setProfitRate('20');
+    setProfitRate('40');
     setVatRate('24');
   }
 
