@@ -125,6 +125,8 @@ export default function App() {
         <aside className="result-panel" aria-live="polite" aria-label="Αποτελέσματα υπολογισμού">
           <div className="result-header"><div><div className="result-overline">ΑΝΑΛΥΣΗ ΤΙΜΗΣ</div><h2>Το αποτέλεσμα</h2></div><span className="chart-icon" aria-hidden="true">↗</span></div>
 
+          <div className="total-card"><div><span>ΤΕΛΙΚΗ ΤΙΜΗ</span><small>Συμπεριλαμβανομένου ΦΠΑ</small></div><strong><Amount value={results.finalPrice} /></strong></div>
+
           <div className="breakdown">
             <div className="result-row"><span>Καθαρή τιμή αγοράς</span><strong><Amount value={results.cost} /></strong></div>
             <div className="result-row"><span>Κέρδος ({Number(profitRate) || 0}%)</span><strong className="positive">+ <Amount value={results.profit} /></strong></div>
@@ -132,7 +134,6 @@ export default function App() {
             <div className="result-row"><span>ΦΠΑ ({Number(vatRate) || 0}%)</span><strong><Amount value={results.vat} /></strong></div>
           </div>
 
-          <div className="total-card"><div><span>ΤΕΛΙΚΗ ΤΙΜΗ</span><small>Συμπεριλαμβανομένου ΦΠΑ</small></div><strong><Amount value={results.finalPrice} /></strong></div>
           <p className="privacy-note"><span aria-hidden="true">✓</span> Οι υπολογισμοί γίνονται άμεσα. Δεν αποθ��κεύονται στοιχεία.</p>
         </aside>
       </section>
