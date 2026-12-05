@@ -87,6 +87,8 @@ export default function App() {
       </section>
 
       <section className="calculator" aria-label="Υπολογιστής τιμής πώλησης">
+        <div className="total-card" aria-live="polite" aria-atomic="true"><div><span>ΤΕΛΙΚΗ ΤΙΜΗ</span><small>Συμπεριλαμβανομένου ΦΠΑ</small></div><strong><Amount value={results.finalPrice} /></strong></div>
+
         <div className="form-panel">
           <div className="section-heading">
             <div className="step-number">01</div>
@@ -132,7 +134,6 @@ export default function App() {
             <div className="result-row"><span>ΦΠΑ ({Number(vatRate) || 0}%)</span><strong><Amount value={results.vat} /></strong></div>
           </div>
 
-          <div className="total-card"><div><span>ΤΕΛΙΚΗ ΤΙΜΗ</span><small>Συμπεριλαμβανομένου ΦΠΑ</small></div><strong><Amount value={results.finalPrice} /></strong></div>
           <p className="privacy-note"><span aria-hidden="true">✓</span> Οι υπολογισμοί γίνονται άμεσα. Δεν αποθ��κεύονται στοιχεία.</p>
         </aside>
       </section>

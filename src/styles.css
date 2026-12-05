@@ -71,7 +71,7 @@ h2 { margin: 0; color: #1d3932; font-family: Manrope, sans-serif; font-size: 17p
 .result-row strong.positive { color: #578738; }
 .result-row.subtotal { margin-top: 5px; padding-top: 14px; border-top: 1px solid #dce7d7; color: #344a3f; font-weight: 700; }
 .result-row.subtotal strong { font-size: 13px; }
-.total-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 16px 15px; border: 1px solid #2c5e4d; border-radius: 14px; background: linear-gradient(125deg, #174c40, #27634c); color: #fff; box-shadow: 0 8px 20px #174c4021; }
+.total-card { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 24px 36px 0; padding: 16px 15px; border: 1px solid #2c5e4d; border-radius: 14px; background: linear-gradient(125deg, #174c40, #27634c); color: #fff; box-shadow: 0 8px 20px #174c4021; }
 .total-card div { display: flex; flex-direction: column; gap: 4px; }
 .total-card div > span { color: #d7edaf; font-size: 9px; font-weight: 700; letter-spacing: 1.1px; }
 .total-card small { color: #d3e2d7; font-size: 10px; }
@@ -87,7 +87,6 @@ footer span { padding: 0 5px; color: #91b18a; }
   body { min-width: 320px; min-height: 0; background: linear-gradient(155deg, #f9fbf5, #eaf3ea); }
   .page-shell { width: min(100% - 20px, 500px); height: 100vh; height: 100dvh; min-height: 0; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; }
   .keyboard-open .topbar, .keyboard-open .intro { display: none; }
-  .keyboard-open .calculator { overflow-y: auto; }
   .topbar { flex: 0 0 43px; height: 43px; }
   .brand { gap: 7px; font-size: 14px; }
   .brand-mark { width: 27px; height: 27px; border-radius: 9px; font-size: 17px; }
@@ -98,7 +97,7 @@ footer span { padding: 0 5px; color: #91b18a; }
   h1 { margin: 0; font-size: clamp(23px, 6.5vw, 31px); line-height: 1.08; letter-spacing: -1px; }
   h1 br { display: none; }
   h1 span::before { content: ' '; }
-  .calculator { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); border-radius: 15px; box-shadow: 0 10px 28px #244a3518; }
+  .calculator { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(min-content, 1fr); border-radius: 15px; box-shadow: 0 10px 28px #244a3518; overflow-y: auto; }
   .form-panel { padding: 9px 13px 4px; }
   .section-heading { gap: 8px; margin-bottom: 7px; }
   .step-number { width: 27px; height: 27px; border-radius: 9px; font-size: 9px; }
@@ -122,7 +121,7 @@ footer span { padding: 0 5px; color: #91b18a; }
   .result-row strong { font-size: 10px; }
   .result-row.subtotal { margin-top: 1px; padding-top: 5px; }
   .result-row.subtotal strong { font-size: 10px; }
-  .total-card { min-height: 43px; margin-top: 4px; padding: 6px 10px; border-radius: 10px; }
+  .total-card { min-height: 43px; margin: 9px 13px 0; padding: 6px 10px; border-radius: 10px; }
   .total-card div { gap: 2px; }
   .total-card div > span { font-size: 7px; }
   .total-card small { font-size: 8px; }
@@ -137,7 +136,7 @@ footer span { padding: 0 5px; color: #91b18a; }
   .field-grid { gap: 7px; }
   .result-row { gap: 5px; font-size: 9px; }
   .result-row strong { font-size: 9px; }
-  .total-card { gap: 6px; padding-right: 8px; padding-left: 8px; }
+  .total-card { gap: 6px; margin-right: 10px; margin-left: 10px; padding-right: 8px; padding-left: 8px; }
   .total-card > strong { font-size: 17px; }
 }
 
