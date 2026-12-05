@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 const currency = new Intl.NumberFormat('el-GR', {
   style: 'currency',
@@ -13,6 +13,45 @@ export default function App() {
   const [purchasePrice, setPurchasePrice] = useState('');
   const [profitRate, setProfitRate] = useState('20');
   const [vatRate, setVatRate] = useState('24');
+  const [keyboardHeight, setKeyboardHeight] = useState(null);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+
+    let fullHeight = viewport.height;
+    let width = window.innerWidth;
+
+    function updateViewport() {
+      if (width !== window.innerWidth) {
+        width = window.innerWidth;
+        fullHeight = viewport.height;
+      }
+
+      const inputFocused = document.activeElement?.tagName === 'INPUT';
+      if (!inputFocused) fullHeight = viewport.height;
+
+      const keyboardOpen = width <= 720 && inputFocused && viewport.scale === 1
+        && fullHeight - viewport.height > 100;
+      setKeyboardHeight(keyboardOpen ? viewport.height : null);
+    }
+
+    function handleFocusOut(event) {
+      if (event.relatedTarget?.tagName !== 'INPUT') setKeyboardHeight(null);
+    }
+
+    viewport.addEventListener('resize', updateViewport);
+    window.addEventListener('resize', updateViewport);
+    document.addEventListener('focusin', updateViewport);
+    document.addEventListener('focusout', handleFocusOut);
+
+    return () => {
+      viewport.removeEventListener('resize', updateViewport);
+      window.removeEventListener('resize', updateViewport);
+      document.removeEventListener('focusin', updateViewport);
+      document.removeEventListener('focusout', handleFocusOut);
+    };
+  }, []);
 
   const results = useMemo(() => {
     const cost = Math.max(0, Number(purchasePrice) || 0);
@@ -32,7 +71,7 @@ export default function App() {
   }
 
   return (
-    <main className="page-shell">
+    <main className={`page-shell${keyboardHeight !== null ? ' keyboard-open' : ''}`} style={keyboardHeight !== null ? { height: `${keyboardHeight}px` } : undefined}>
       <header className="topbar">
         <a className="brand" href="#home" aria-label="Αρχική σελίδα">
           <span className="brand-mark" aria-hidden="true">€</span>
