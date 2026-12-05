@@ -80,6 +80,11 @@ export default function App() {
         <span className="local-badge"><span className="status-dot" /> Υπολογισμός στη συσκευή σου</span>
       </header>
 
+      <div className="mobile-total" aria-live="polite">
+        <div><span>ΤΕΛΙΚΗ ΤΙΜΗ</span><small>Συμπεριλαμβανομένου ΦΠΑ</small></div>
+        <strong><Amount value={results.finalPrice} /></strong>
+      </div>
+
       <section className="intro" id="home">
         <div className="eyebrow"><span>✦</span> ΑΠΛΟΣ ΥΠΟΛΟΓΙΣΜΟΣ ΤΙΜΗΣ</div>
         <h1>Βρες την τελική<br /><span>τιμή πώλησης.</span></h1>
