@@ -14,3 +14,13 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);
   });
 }
+
+const isTextField = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA');
+document.addEventListener('focusin', (e) => {
+  if (!isTextField(e.target)) return;
+  document.body.classList.add('keyboard-open');
+  setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+});
+document.addEventListener('focusout', () => {
+  document.body.classList.remove('keyboard-open');
+});
