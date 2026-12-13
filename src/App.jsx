@@ -24,7 +24,12 @@ export default function App() {
     const netSellingPrice = cost + profit;
     const vat = netSellingPrice * (vatPercent / 100);
 
-    return { cost, profit, netSellingPrice, vat, finalPrice: netSellingPrice + vat };
+    const exactPrice = netSellingPrice + vat;
+    // Στρογγυλοποίηση προς τα πάνω στα 10 λεπτά (1,74 → 1,80)
+    const finalPrice = Math.ceil(Math.round(exactPrice * 1000) / 10 / 10) / 10;
+    const rounding = finalPrice - exactPrice;
+
+    return { cost, profit, netSellingPrice, vat, rounding, finalPrice };
   }, [purchasePrice, profitRate, vatRate]);
 
   function reset() {
@@ -101,6 +106,7 @@ export default function App() {
             <div className="result-row"><span>Κέρδος ({Number(profitRate) || 0}%)</span><strong className="positive">+ <Amount value={results.profit} /></strong></div>
             <div className="result-row subtotal"><span>Τιμή πώλησης χωρίς ΦΠΑ</span><strong><Amount value={results.netSellingPrice} /></strong></div>
             <div className="result-row"><span>ΦΠΑ ({vatRate}%)</span><strong><Amount value={results.vat} /></strong></div>
+            <div className="result-row"><span>Στρογγυλοποίηση</span><strong><Amount value={results.rounding} /></strong></div>
           </div>
 
           <p className="privacy-note"><span aria-hidden="true">✓</span> Οι υπολογισμοί γίνονται άμεσα. Δεν αποθηκεύονται στοιχεία.</p>
