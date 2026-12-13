@@ -24,3 +24,18 @@ document.addEventListener('focusin', (e) => {
 document.addEventListener('focusout', () => {
   document.body.classList.remove('keyboard-open');
 });
+
+// Υπολογισμός ύψους πληκτρολογίου μέσω visualViewport (αξιόπιστο σε iOS/Android)
+const vv = window.visualViewport;
+if (vv) {
+  const update = () => {
+    const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    document.documentElement.style.setProperty('--kb-height', `${kb}px`);
+    document.body.classList.toggle('keyboard-open', kb > 120 || isTextField(document.activeElement));
+    if (kb > 120 && isTextField(document.activeElement)) {
+      document.activeElement.scrollIntoView({ block: 'center' });
+    }
+  };
+  vv.addEventListener('resize', update);
+  vv.addEventListener('scroll', update);
+}

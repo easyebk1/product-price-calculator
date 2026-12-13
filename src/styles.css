@@ -183,3 +183,23 @@ input, textarea { font-size: 16px !important; scroll-margin: 90px 0 120px; }
 .comment-panel { max-height: min(520px, calc(100dvh - 140px)); }
 body.keyboard-open .comment-fab { display: none; }
 body.keyboard-open { padding-bottom: 0; }
+
+/* Συμπαγής προβολή όταν είναι ανοιχτό το πληκτρολόγιο */
+@media (max-width: 720px) {
+  body.keyboard-open .intro,
+  body.keyboard-open .formula-note,
+  body.keyboard-open .section-heading p,
+  body.keyboard-open .privacy-note,
+  body.keyboard-open .reset-button { display: none; }
+  body.keyboard-open .topbar { height: 44px; }
+  body.keyboard-open .mobile-total { top: 50px; margin-top: 8px; padding: 8px 14px; }
+  body.keyboard-open .mobile-total small { display: none; }
+  body.keyboard-open .section-heading { margin-bottom: 10px; }
+  body.keyboard-open .form-panel { padding-top: 12px; }
+  body.keyboard-open .field-grid { margin-top: 10px; }
+  body.keyboard-open .input-wrap, body.keyboard-open .segmented { height: 46px; }
+  body.keyboard-open .price-input { height: 50px; }
+}
+
+/* Χώρος κάτω από το περιεχόμενο ίσος με το πληκτρολόγιο, ώστε να γίνεται scroll στα πεδία */
+body.keyboard-open { padding-bottom: calc(var(--kb-height, 0px) + 16px); }
