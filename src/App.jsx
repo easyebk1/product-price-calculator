@@ -9,15 +9,17 @@ function Amount({ value }) {
   return <>{currency.format(value)}</>;
 }
 
+const VAT_RATES = [6, 13, 24];
+
 export default function App() {
   const [purchasePrice, setPurchasePrice] = useState('');
   const [profitRate, setProfitRate] = useState('40');
-  const [vatRate, setVatRate] = useState('24');
+  const [vatRate, setVatRate] = useState(24);
 
   const results = useMemo(() => {
     const cost = Math.max(0, Number(purchasePrice) || 0);
     const profitPercent = Math.max(0, Number(profitRate) || 0);
-    const vatPercent = Math.max(0, Number(vatRate) || 0);
+    const vatPercent = vatRate;
     const profit = cost * (profitPercent / 100);
     const netSellingPrice = cost + profit;
     const vat = netSellingPrice * (vatPercent / 100);
@@ -28,7 +30,7 @@ export default function App() {
   function reset() {
     setPurchasePrice('');
     setProfitRate('40');
-    setVatRate('24');
+    setVatRate(24);
   }
 
   return (
@@ -75,10 +77,11 @@ export default function App() {
               <p className="field-hint">Υπολογίζεται πάνω στην τιμή αγοράς</p>
             </div>
             <div>
-              <label className="field-label" htmlFor="vat-rate">ΦΠΑ</label>
-              <div className="input-wrap">
-                <input id="vat-rate" type="number" min="0" step="0.1" inputMode="decimal" value={vatRate} onChange={(event) => setVatRate(event.target.value)} />
-                <span className="input-suffix">%</span>
+              <span className="field-label" id="vat-label">ΦΠΑ</span>
+              <div className="segmented" role="radiogroup" aria-labelledby="vat-label">
+                {VAT_RATES.map((rate) => (
+                  <button key={rate} type="button" role="radio" aria-checked={vatRate === rate} className={vatRate === rate ? 'active' : ''} onClick={() => setVatRate(rate)}>{rate}%</button>
+                ))}
               </div>
               <p className="field-hint">Εφαρμόζεται στην τιμή πώλησης</p>
             </div>
@@ -97,7 +100,7 @@ export default function App() {
             <div className="result-row"><span>Καθαρή τιμή αγοράς</span><strong><Amount value={results.cost} /></strong></div>
             <div className="result-row"><span>Κέρδος ({Number(profitRate) || 0}%)</span><strong className="positive">+ <Amount value={results.profit} /></strong></div>
             <div className="result-row subtotal"><span>Τιμή πώλησης χωρίς ΦΠΑ</span><strong><Amount value={results.netSellingPrice} /></strong></div>
-            <div className="result-row"><span>ΦΠΑ ({Number(vatRate) || 0}%)</span><strong><Amount value={results.vat} /></strong></div>
+            <div className="result-row"><span>ΦΠΑ ({vatRate}%)</span><strong><Amount value={results.vat} /></strong></div>
           </div>
 
           <p className="privacy-note"><span aria-hidden="true">✓</span> Οι υπολογισμοί γίνονται άμεσα. Δεν αποθηκεύονται στοιχεία.</p>
