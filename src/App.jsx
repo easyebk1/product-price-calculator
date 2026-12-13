@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import CommentWidget from './CommentWidget.jsx';
 
 const currency = new Intl.NumberFormat('el-GR', {
   style: 'currency',
@@ -114,6 +115,8 @@ export default function App() {
       </section>
 
       <footer>Φτιαγμένο για γρήγορους και ξεκάθαρους υπολογισμούς <span aria-hidden="true">·</span> Όλα τα ποσά σε ευρώ (€)</footer>
+
+      <CommentWidget />
     </main>
   );
 }
