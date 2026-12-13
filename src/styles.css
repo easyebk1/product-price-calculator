@@ -176,3 +176,10 @@ button:active { transform: scale(.97); }
 @media (display-mode: standalone) {
   .intro > p, footer { display: none; }
 }
+
+/* Πληκτρολόγιο: αποφυγή zoom στο iOS και σωστό ύψος οθόνης */
+body { min-height: 100dvh; }
+input, textarea { font-size: 16px !important; scroll-margin: 90px 0 120px; }
+.comment-panel { max-height: min(520px, calc(100dvh - 140px)); }
+body.keyboard-open .comment-fab { display: none; }
+body.keyboard-open { padding-bottom: 0; }
