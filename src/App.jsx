@@ -10,6 +10,10 @@ function Amount({ value }) {
   return <>{currency.format(value)}</>;
 }
 
+const toNumber = (value) => Number(String(value).replace(',', '.'));
+const cleanDecimal = (value) => value.replace(/[^0-9.,]/g, '');
+const closeKeyboard = (event) => { if (event.key === 'Enter') event.currentTarget.blur(); };
+
 const VAT_RATES = [6, 13, 24];
 
 export default function App() {
@@ -18,8 +22,8 @@ export default function App() {
   const [vatRate, setVatRate] = useState(24);
 
   const results = useMemo(() => {
-    const cost = Math.max(0, Number(purchasePrice) || 0);
-    const profitPercent = Math.max(0, Number(profitRate) || 0);
+    const cost = Math.max(0, toNumber(purchasePrice) || 0);
+    const profitPercent = Math.max(0, toNumber(profitRate) || 0);
     const vatPercent = vatRate;
     const profit = cost * (profitPercent / 100);
     const netSellingPrice = cost + profit;
@@ -69,7 +73,7 @@ export default function App() {
 
           <label className="field-label" htmlFor="purchase-price">Καθαρή τιμή αγοράς</label>
           <div className="input-wrap price-input">
-            <input id="purchase-price" type="number" min="0" step="0.01" inputMode="decimal" placeholder="0,00" value={purchasePrice} onChange={(event) => setPurchasePrice(event.target.value)} />
+            <input id="purchase-price" type="text" inputMode="decimal" enterKeyHint="done" autoComplete="off" onKeyDown={closeKeyboard} placeholder="0,00" value={purchasePrice} onChange={(event) => setPurchasePrice(cleanDecimal(event.target.value))} />
             <span className="input-suffix">€</span>
           </div>
 
@@ -77,7 +81,7 @@ export default function App() {
             <div>
               <label className="field-label" htmlFor="profit-rate">Ποσοστό κέρδους</label>
               <div className="input-wrap">
-                <input id="profit-rate" type="number" min="0" step="0.1" inputMode="decimal" value={profitRate} onChange={(event) => setProfitRate(event.target.value)} />
+                <input id="profit-rate" type="text" inputMode="decimal" enterKeyHint="done" autoComplete="off" onKeyDown={closeKeyboard} value={profitRate} onChange={(event) => setProfitRate(cleanDecimal(event.target.value))} />
                 <span className="input-suffix">%</span>
               </div>
               <p className="field-hint">Υπολογίζεται πάνω στην τιμή αγοράς</p>
@@ -104,7 +108,7 @@ export default function App() {
 
           <div className="breakdown">
             <div className="result-row"><span>Καθαρή τιμή αγοράς</span><strong><Amount value={results.cost} /></strong></div>
-            <div className="result-row"><span>Κέρδος ({Number(profitRate) || 0}%)</span><strong className="positive">+ <Amount value={results.profit} /></strong></div>
+            <div className="result-row"><span>Κέρδος ({toNumber(profitRate) || 0}%)</span><strong className="positive">+ <Amount value={results.profit} /></strong></div>
             <div className="result-row subtotal"><span>Τιμή πώλησης χωρίς ΦΠΑ</span><strong><Amount value={results.netSellingPrice} /></strong></div>
             <div className="result-row"><span>ΦΠΑ ({vatRate}%)</span><strong><Amount value={results.vat} /></strong></div>
             <div className="result-row"><span>Στρογγυλοποίηση</span><strong><Amount value={results.rounding} /></strong></div>
