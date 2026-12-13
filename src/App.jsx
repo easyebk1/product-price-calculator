@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { roundPriceUp } from './roundPrice.js';
 
 const currency = new Intl.NumberFormat('el-GR', {
   style: 'currency',
@@ -23,8 +24,10 @@ export default function App() {
     const profit = cost * (profitPercent / 100);
     const netSellingPrice = cost + profit;
     const vat = netSellingPrice * (vatPercent / 100);
+    const unroundedPrice = netSellingPrice + vat;
+    const finalPrice = roundPriceUp(unroundedPrice);
 
-    return { cost, profit, netSellingPrice, vat, finalPrice: netSellingPrice + vat };
+    return { cost, profit, netSellingPrice, vat, unroundedPrice, finalPrice };
   }, [purchasePrice, profitRate, vatRate]);
 
   function reset() {
@@ -101,8 +104,10 @@ export default function App() {
             <div className="result-row"><span>Κέρδος ({Number(profitRate) || 0}%)</span><strong className="positive">+ <Amount value={results.profit} /></strong></div>
             <div className="result-row subtotal"><span>Τιμή πώλησης χωρίς ΦΠΑ</span><strong><Amount value={results.netSellingPrice} /></strong></div>
             <div className="result-row"><span>ΦΠΑ ({vatRate}%)</span><strong><Amount value={results.vat} /></strong></div>
+            <div className="result-row"><span>Τιμή πριν τη στρογγυλοποίηση</span><strong><Amount value={results.unroundedPrice} /></strong></div>
           </div>
 
+          <p className="rounding-note">Η τελική τιμή στρογγυλοποιείται προς τα πάνω στα 0,10 €.</p>
           <p className="privacy-note"><span aria-hidden="true">✓</span> Οι υπολογισμοί γίνονται άμεσα. Δεν αποθηκεύονται στοιχεία.</p>
         </aside>
       </section>
