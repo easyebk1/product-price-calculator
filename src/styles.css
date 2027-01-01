@@ -184,3 +184,8 @@ input, textarea { font-size: 16px !important; scroll-margin: 90px 0 120px; }
 .comment-panel { max-height: min(520px, calc(100dvh - 140px)); }
 body.keyboard-open .comment-fab { display: none; }
 body.keyboard-open { padding-bottom: 0; }
+
+/* Με ανοιχτό πληκτρολόγιο η σελίδα χρειάζεται έξτρα χώρο στο τέλος, ώστε να κυλήσει αρκετά και το κουμπί επαναφοράς να μείνει ορατό */
+@media (max-width: 720px) {
+  body.keyboard-open .page-shell { padding-bottom: 60vh; }
+}
