@@ -11,7 +11,13 @@ function Amount({ value }) {
 }
 
 const toNumber = (value) => Number(String(value).replace(',', '.'));
-const cleanDecimal = (value) => value.replace(/[^0-9.,]/g, '');
+// Επιτρέπει μόνο ένα δεκαδικό διαχωριστικό (η πρώτη τελεία ή κόμμα)
+const cleanDecimal = (value) => {
+  const cleaned = value.replace(/[^0-9.,]/g, '');
+  const index = cleaned.search(/[.,]/);
+  if (index === -1) return cleaned;
+  return cleaned.slice(0, index + 1) + cleaned.slice(index + 1).replace(/[.,]/g, '');
+};
 const closeKeyboard = (event) => { if (event.key === 'Enter') event.currentTarget.blur(); };
 
 const VAT_RATES = [6, 13, 24];
